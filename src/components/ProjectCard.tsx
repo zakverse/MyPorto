@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Project } from "@/data/projects";
-import { ExternalLink, Maximize2, Layers } from "lucide-react";
+import { ExternalLink, Maximize2, Layers, Globe, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "./icons";
 import { ProjectGallery } from "./ProjectGallery";
 
@@ -133,23 +133,38 @@ export function ProjectCard({ project }: ProjectCardProps) {
               ))}
             </div>
 
-            {/* Action Button: Strictly GitHub Repository, No Fake Live Demo */}
-            <div className="flex items-center justify-between">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold font-mono tracking-tight text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
-              >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span>GitHub Repository</span>
-                <ExternalLink className="w-3 h-3 text-zinc-400" />
-              </a>
+            {/* Action Buttons: Verified Live Demo (when available) & GitHub Repository */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold font-mono tracking-tight bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-75" />
+                  </a>
+                )}
+
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold font-mono tracking-tight text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  <span>{project.liveUrl ? "GitHub" : "GitHub Repository"}</span>
+                  <ExternalLink className="w-3 h-3 text-zinc-400" />
+                </a>
+              </div>
 
               {hasImages && (
                 <button
                   onClick={() => setIsGalleryOpen(true)}
-                  className="text-xs font-mono text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors"
+                  className="text-xs font-mono text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors shrink-0"
                 >
                   Inspect ({project.images.length})
                 </button>

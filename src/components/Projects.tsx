@@ -11,6 +11,7 @@ export function Projects() {
     "All",
     "AI / Computer Vision",
     "Deep Learning",
+    "Machine Learning",
     "Web Applications",
   ];
 
@@ -35,7 +36,7 @@ export function Projects() {
               Technical Work & Applications
             </h2>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400 max-w-xl">
-              Concrete implementations in computer vision, deep learning diagnostics, and backend web platforms. All projects are backed by verified GitHub source code.
+              Concrete implementations in computer vision, machine learning diagnostics, and web platforms. All projects are backed by verified GitHub source code and live Vercel deployments where available.
             </p>
           </div>
 
@@ -45,7 +46,7 @@ export function Projects() {
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors ${
+                className={`px-2.5 py-1 text-xs font-mono rounded-md whitespace-nowrap transition-colors ${
                   activeFilter === cat
                     ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-semibold"
                     : "bg-zinc-100 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"

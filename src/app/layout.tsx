@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     "Software Engineering",
     "RoadDamage-AI",
     "PneumoVision-AI",
+    "GlukoRisk-AI",
     "Purwokerto",
   ],
   openGraph: {

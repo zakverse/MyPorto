@@ -6,9 +6,14 @@ export interface Project {
   highlights?: string[];
   technologies: string[];
   githubUrl: string;
+  liveUrl?: string;
   images: string[];
   featured: boolean;
-  category: "AI / Computer Vision" | "Web Applications" | "Deep Learning";
+  category:
+    | "AI / Computer Vision"
+    | "Deep Learning"
+    | "Machine Learning"
+    | "Web Applications";
 }
 
 export const projects: Project[] = [
@@ -31,6 +36,7 @@ export const projects: Project[] = [
       "Image Processing",
     ],
     githubUrl: "https://github.com/zakverse/RoadDamage_AI",
+    liveUrl: "https://road-damage-ai-pink.vercel.app/",
     images: ["/projects/RoadDamage1.png", "/projects/RoadDamage2.png"],
     featured: true,
     category: "AI / Computer Vision",
@@ -54,6 +60,7 @@ export const projects: Project[] = [
       "PyTorch / TensorFlow",
     ],
     githubUrl: "https://github.com/zakverse/PneumoVision_AI",
+    liveUrl: "https://pneumo-vision-ai-gamma.vercel.app/",
     images: [
       "/projects/Pneumonia1.png",
       "/projects/Pneumonia2.png",
@@ -61,6 +68,30 @@ export const projects: Project[] = [
     ],
     featured: true,
     category: "Deep Learning",
+  },
+  {
+    id: "glukorisk-ai",
+    title: "GlukoRisk-AI",
+    tagline: "Preventive Diabetes & Cardiovascular Risk Screening Platform",
+    description:
+      "Machine learning health screening platform for early risk assessment of Type-2 diabetes and cardiovascular disease using the CDC BRFSS 2015 dataset (253,000+ records). Pairs a Go ONNX Runtime inference API with an interactive Next.js frontend.",
+    highlights: [
+      "Trained Random Forest and XGBoost models across 21 clinical and lifestyle indicators",
+      "Go (Gin) backend API executing tensor inference via ONNX Runtime",
+      "Multi-step Next.js screening form with risk radar visualization and PDF report export",
+    ],
+    technologies: [
+      "Go (Gin)",
+      "Next.js",
+      "ONNX Runtime",
+      "Python",
+      "XGBoost / Scikit-Learn",
+    ],
+    githubUrl: "https://github.com/zakverse/GlukoRisk_AI",
+    liveUrl: "https://gluko-risk-ai.vercel.app/",
+    images: ["/projects/GlukoRisk1.png"],
+    featured: true,
+    category: "Machine Learning",
   },
   {
     id: "fitness-app",
@@ -81,6 +112,7 @@ export const projects: Project[] = [
       "Exercise Tracking",
     ],
     githubUrl: "https://github.com/zakverse/FITNESS-COUNTER-REPS-WEB",
+    liveUrl: "https://fitness-counter-sigma.vercel.app/",
     images: [
       "/projects/FitnessCounter1.png",
       "/projects/FitnessCounter2.png",
