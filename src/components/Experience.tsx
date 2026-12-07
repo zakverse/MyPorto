@@ -1,85 +1,94 @@
+import { Briefcase, Calendar, MapPin, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { experiences } from "@/data/experience";
-import { Briefcase, Calendar, MapPin, ExternalLink, CheckCircle2 } from "lucide-react";
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 border-b border-zinc-200 dark:border-zinc-800">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="flex items-center gap-2 mb-4 text-xs font-mono tracking-wider text-zinc-500 uppercase">
-          <span className="text-zinc-400 dark:text-zinc-600">03.</span>
-          <span>Professional Experience</span>
-          <div className="h-px bg-zinc-200 dark:border-zinc-800 flex-1 ml-2" />
-        </div>
-
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-8">
-          Work & Internships
+    <section id="experience" className="scroll-mt-24 py-14">
+      <div className="mb-6">
+        <span className="inline-block rounded-full bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          03 / EXPERIENCE
+        </span>
+        <h2 className="mt-2 font-display text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+          Work &amp; Internships
         </h2>
+      </div>
 
-        <div className="space-y-6">
-          {experiences.map((exp) => (
-            <div
-              key={exp.id}
-              className="p-6 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-xs"
-            >
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-zinc-100 dark:border-zinc-800/80">
+      <div className="grid gap-5">
+        {experiences.map((exp) => (
+          <article
+            key={exp.id}
+            className="clay-card clay-card-hover rounded-[28px] p-6 sm:p-8"
+          >
+            <div className="flex flex-col justify-between gap-4 border-b border-slate-200/70 pb-5 dark:border-white/10 sm:flex-row sm:items-start">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
+                  <Briefcase className="h-5 w-5" />
+                </div>
+
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">
-                      <Briefcase className="w-4 h-4" />
-                    </span>
-                    <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-2xl font-extrabold text-slate-900 dark:text-white">
                       {exp.company}
                     </h3>
-                    <span className="text-xs font-mono px-2 py-0.5 rounded-sm bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
+                    <span className="rounded-full bg-indigo-500/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-300">
                       {exp.type}
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mt-1 pl-8">
-                    {exp.role} &bull;{" "}
-                    <span className="text-zinc-500">{exp.division}</span>
+                  <p className="mt-0.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                    {exp.role}{" "}
+                    <span className="font-normal text-slate-500 dark:text-slate-400">
+                      &bull; {exp.division}
+                    </span>
                   </p>
-                </div>
-
-                <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 sm:text-right pl-8 sm:pl-0">
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {exp.period}
-                  </span>
                 </div>
               </div>
 
-              {/* Responsibilities */}
-              <div className="mt-4 space-y-2.5">
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-500 dark:text-slate-400">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900/5 px-3 py-1.5 dark:bg-white/10">
+                  <Calendar className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>{exp.period}</span>
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>{exp.location}</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-6 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-8">
+                <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
                   {exp.summary}
                 </p>
 
-                <ul className="space-y-2 mt-3">
-                  {exp.responsibilities.map((resp, i) => (
+                <ul className="space-y-2.5">
+                  {exp.responsibilities.map((resp, idx) => (
                     <li
-                      key={i}
-                      className="flex items-start gap-2.5 text-sm text-zinc-600 dark:text-zinc-400"
+                      key={idx}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-zinc-400 dark:text-zinc-500 mt-0.5 shrink-0" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                       <span>{resp}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Technologies & Certificate Link */}
-              <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {exp.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded-sm text-xs font-mono bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/50 dark:border-zinc-700/50"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+              <div className="flex flex-col justify-between gap-5 rounded-2xl bg-slate-900/[0.03] p-5 dark:bg-white/[0.04] lg:col-span-4">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    Technologies Applied
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-xl bg-white/80 px-2.5 py-1 font-mono text-xs text-slate-700 shadow-xs dark:bg-white/10 dark:text-slate-200"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
                 {exp.certificateUrl && (
@@ -87,16 +96,16 @@ export function Experience() {
                     href={exp.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white underline underline-offset-4"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-2.5 font-mono text-xs font-semibold text-white transition hover:bg-indigo-600 dark:bg-white dark:text-slate-900 dark:hover:bg-indigo-400 dark:hover:text-white"
                   >
-                    <span>View Internship Certificate</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <span>Internship Certificate (PDF)</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );

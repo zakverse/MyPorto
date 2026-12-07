@@ -1,26 +1,20 @@
 import { personalInfo } from "@/data/personal";
 
 export function Footer() {
-  const currentYear = 2026;
-
   return (
-    <footer className="py-12 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-mono text-zinc-500 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div>
-          <div className="font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider text-xs">
-            {personalInfo.name}
-          </div>
-          <p className="text-zinc-500 mt-1">
-            Informatics Engineering &bull; Telkom University &bull; Purwokerto, Indonesia
-          </p>
-        </div>
+    <footer className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-10 pt-4 sm:px-6 lg:px-8">
+      <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-300/60 pt-8 text-xs text-slate-500 dark:border-slate-700/50 dark:text-slate-400 sm:flex-row">
+        <p>
+          &copy; 2026 {personalInfo.name} &bull; {personalInfo.education.major},{" "}
+          {personalInfo.education.institution}
+        </p>
 
-        <div className="flex flex-wrap items-center gap-6">
+        <div className="flex flex-wrap items-center gap-5 font-mono">
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+            className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             GitHub
           </a>
@@ -28,29 +22,22 @@ export function Footer() {
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+            className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${personalInfo.email}`}
-            className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+            className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             Email
           </a>
           <a
-            href="#projects"
-            className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+            href="#top"
+            className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
           >
             Back to Top &uarr;
           </a>
-        </div>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-400 dark:text-zinc-600">
-        <div>&copy; {currentYear} {personalInfo.name}. All rights reserved.</div>
-        <div>
-          Built with Next.js, TypeScript & Tailwind CSS &bull; Restrained Minimal Design
         </div>
       </div>
     </footer>

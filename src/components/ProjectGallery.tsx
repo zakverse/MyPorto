@@ -34,16 +34,22 @@ export function ProjectGallery({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
+      if (e.key === "ArrowLeft") {
+        e.stopPropagation();
+        handlePrev();
+      }
+      if (e.key === "ArrowRight") {
+        e.stopPropagation();
+        handleNext();
+      }
     };
 
-    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, { capture: true });
     document.body.style.overflow = "hidden";
 
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", handleKeyDown, { capture: true });
+      document.body.style.overflow = "";
     };
   }, [isOpen, onClose, handlePrev, handleNext]);
 
@@ -56,81 +62,90 @@ export function ProjectGallery({
       role="dialog"
       aria-modal="true"
       aria-label={`${projectTitle} screenshot preview`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md sm:p-6"
       onClick={onClose}
     >
       <div
-        className="relative max-w-5xl w-full flex flex-col items-center"
+        className="relative flex w-full max-w-5xl flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Bar */}
-        <div className="w-full flex items-center justify-between text-zinc-300 py-2 px-1 mb-2">
+        <div className="mb-3 flex w-full items-center justify-between px-1 text-slate-200">
           <div className="flex items-center gap-3">
-            <span className="text-sm font-semibold text-white tracking-wide">
+            <span className="font-display text-base font-bold text-white">
               {projectTitle}
             </span>
             {images.length > 1 && (
-              <span className="text-xs font-mono px-2 py-0.5 rounded-sm bg-zinc-800 text-zinc-300">
+              <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-xs text-slate-200">
                 {currentIndex + 1} / {images.length}
               </span>
             )}
           </div>
+
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close preview"
-            className="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-slate-200 transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
-            <X className="w-5 h-5" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Main Image View */}
-        <div className="relative w-full max-h-[75vh] flex items-center justify-center overflow-hidden rounded-md border border-zinc-800 bg-zinc-950">
-          <img
+        {/* Main Image Stage */}
+        <div className="relative flex max-h-[75vh] w-full items-center justify-center overflow-hidden rounded-[24px] border border-white/15 bg-slate-900/90 shadow-2xl">
+          <Image
             src={currentImage}
             alt={`${projectTitle} screenshot ${currentIndex + 1}`}
-            className="w-auto h-auto max-w-full max-h-[75vh] object-contain select-none"
+            width={1440}
+            height={900}
+            unoptimized
+            className="h-auto max-h-[75vh] w-auto max-w-full select-none object-contain"
           />
 
-          {/* Prev / Next controls */}
           {images.length > 1 && (
             <>
               <button
+                type="button"
                 onClick={handlePrev}
                 aria-label="Previous screenshot"
-                className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-zinc-900/80 hover:bg-zinc-800 text-white border border-zinc-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-slate-900/80 p-2.5 text-white backdrop-blur-sm transition hover:bg-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="h-5 w-5" />
               </button>
               <button
+                type="button"
                 onClick={handleNext}
                 aria-label="Next screenshot"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-zinc-900/80 hover:bg-zinc-800 text-white border border-zinc-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-slate-900/80 p-2.5 text-white backdrop-blur-sm transition hover:bg-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="h-5 w-5" />
               </button>
             </>
           )}
         </div>
 
-        {/* Bottom Thumbnail Strip (if multiple images) */}
+        {/* Bottom Thumbnail Strip */}
         {images.length > 1 && (
-          <div className="flex items-center justify-center gap-2 mt-4 overflow-x-auto max-w-full py-1">
+          <div className="mt-4 flex max-w-full items-center justify-center gap-2.5 overflow-x-auto py-1">
             {images.map((img, idx) => (
               <button
-                key={idx}
+                key={img}
+                type="button"
                 onClick={() => onIndexChange(idx)}
                 aria-label={`Select screenshot ${idx + 1}`}
-                className={`relative w-16 h-12 rounded-sm overflow-hidden border transition-all ${
+                className={`relative h-12 w-18 overflow-hidden rounded-xl border transition-all ${
                   idx === currentIndex
-                    ? "border-white ring-1 ring-white"
-                    : "border-zinc-700 opacity-60 hover:opacity-100"
+                    ? "border-indigo-400 ring-2 ring-indigo-400"
+                    : "border-white/20 opacity-60 hover:opacity-100"
                 }`}
               >
-                <img
+                <Image
                   src={img}
-                  alt={`Thumbnail ${idx + 1}`}
-                  className="w-full h-full object-cover"
+                  alt={`${projectTitle} thumbnail ${idx + 1}`}
+                  fill
+                  sizes="72px"
+                  className="object-cover"
                 />
               </button>
             ))}

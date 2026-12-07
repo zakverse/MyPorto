@@ -2,31 +2,43 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   :root {
-    --bg-page: #fafafa;
-    --bg-card: #ffffff;
-    --bg-muted: #f4f4f5;
-    --border-subtle: #e4e4e7;
-    --border-strong: #d4d4d8;
-    --text-primary: #09090b;
-    --text-secondary: #52525b;
-    --text-muted: #71717a;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
+    --bg-page: #f4f6fb;
+    --clay-bg: rgba(255, 255, 255, 0.84);
+    --clay-border: rgba(255, 255, 255, 0.92);
+    --clay-shadow:
+      12px 14px 32px rgba(15, 23, 42, 0.08),
+      -4px -4px 18px rgba(255, 255, 255, 0.85),
+      inset 0 2px 2px rgba(255, 255, 255, 0.9),
+      inset 0 -4px 10px rgba(15, 23, 42, 0.04);
+    --clay-btn-shadow:
+      6px 8px 18px rgba(15, 23, 42, 0.08),
+      inset 0 2px 2px rgba(255, 255, 255, 0.9),
+      inset 0 -3px 6px rgba(15, 23, 42, 0.04);
+    --badge-bg: rgba(255, 255, 255, 0.82);
+    --text-primary: #0f172a;
   }
 
   .dark {
-    --bg-page: #09090b;
-    --bg-card: #121215;
-    --bg-muted: #18181b;
-    --border-subtle: #27272a;
-    --border-strong: #3f3f46;
-    --text-primary: #f4f4f5;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
-    --accent: #3b82f6;
-    --accent-hover: #60a5fa;
+    --bg-page: #0f1420;
+    --clay-bg: rgba(24, 31, 48, 0.82);
+    --clay-border: rgba(255, 255, 255, 0.09);
+    --clay-shadow:
+      14px 18px 40px rgba(0, 0, 0, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.12),
+      inset 0 -4px 12px rgba(0, 0, 0, 0.35);
+    --clay-btn-shadow:
+      6px 10px 22px rgba(0, 0, 0, 0.42),
+      inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    --badge-bg: rgba(26, 34, 54, 0.78);
+    --text-primary: #f1f5f9;
   }
 
   html {
@@ -35,33 +47,205 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-
   body {
     background-color: var(--bg-page);
     color: var(--text-primary);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   ::selection {
-    background-color: #27272a;
+    background-color: #6366f1;
     color: #ffffff;
   }
 
-  .dark ::selection {
-    background-color: #e4e4e7;
-    color: #09090b;
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.3);
+    border-radius: 999px;
+  }
+}
+
+/* Ambient Pastel Mesh */
+.ambient-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(620px circle at 12% 14%, rgba(99, 102, 241, 0.13), transparent 65%),
+    radial-gradient(560px circle at 88% 18%, rgba(14, 165, 233, 0.12), transparent 65%),
+    radial-gradient(640px circle at 82% 76%, rgba(251, 146, 60, 0.1), transparent 65%),
+    radial-gradient(520px circle at 18% 82%, rgba(16, 185, 129, 0.09), transparent 65%);
+}
+
+html.dark .ambient-mesh {
+  background:
+    radial-gradient(620px circle at 12% 14%, rgba(99, 102, 241, 0.18), transparent 65%),
+    radial-gradient(560px circle at 88% 18%, rgba(14, 165, 233, 0.14), transparent 65%),
+    radial-gradient(640px circle at 82% 76%, rgba(244, 114, 182, 0.1), transparent 65%),
+    radial-gradient(520px circle at 18% 82%, rgba(16, 185, 129, 0.1), transparent 65%);
+}
+
+/* Soft Claymorphism Surface */
+.clay-card {
+  background: var(--clay-bg);
+  border: 1px solid var(--clay-border);
+  box-shadow: var(--clay-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.clay-card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.clay-pill {
+  background: var(--clay-bg);
+  border: 1px solid var(--clay-border);
+  box-shadow: var(--clay-btn-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Floating Full-Color Tech Logo Badges */
+.tech-float-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tech-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--badge-bg);
+  border: 1px solid var(--clay-border);
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  will-change: transform;
+}
+
+html.dark .tech-badge {
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+@keyframes bobFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(var(--amp, -12px)) rotate(calc(var(--rot, 0deg) * -1));
+  }
+}
+
+.tech-badge-inner {
+  animation: bobFloat var(--dur, 10s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* 3D Elastic Lanyard */
+.lanyard-stage {
+  perspective: 1100px;
+  touch-action: none;
+  user-select: none;
+}
+
+.lanyard-card-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: grab;
+}
+
+.lanyard-card-3d:active {
+  cursor: grabbing;
+}
+
+.lanyard-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lanyard-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.lanyard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.lanyard-face-back {
+  transform: rotateY(180deg);
+}
+
+/* 3D Coverflow Project Carousel */
+.coverflow-viewport {
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.coverflow-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 520px);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tech-badge-inner {
+    animation: none !important;
+  }
+  .clay-card,
+  .clay-pill,
+  .lanyard-flipper,
+  .coverflow-card {
+    transition-duration: 0.01ms !important;
+  }
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
   }
 }

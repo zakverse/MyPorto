@@ -1,32 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
+  variable: "--font-bricolage",
+  weight: "600 800",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  variable: "--font-inter",
+  weight: "400 700",
+  display: "swap",
+});
+
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  variable: "--font-jetbrains",
+  weight: "400 600",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F6FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F1420" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "Dzaki Khothir — Informatics Engineering & AI / ML",
+  title: "Dzaki Khothir — AI / ML & Software Engineering Portfolio",
   description:
-    "Portfolio of Dzaki Khothir, Informatics Engineering student at Telkom University. Building practical software, computer vision systems, and web applications.",
+    "Portfolio of Dzaki Khothir, Informatics Engineering student at Telkom University. Building practical software, computer vision systems, machine learning applications, and full-stack web platforms.",
   authors: [{ name: "Dzaki Khothir", url: "https://github.com/zakverse" }],
   keywords: [
     "Dzaki Khothir",
@@ -39,10 +48,11 @@ export const metadata: Metadata = {
     "RoadDamage-AI",
     "PneumoVision-AI",
     "GlukoRisk-AI",
+    "Batik-AI",
     "Purwokerto",
   ],
   openGraph: {
-    title: "Dzaki Khothir — Informatics Engineering & AI / ML",
+    title: "Dzaki Khothir — AI / ML & Software Engineering Portfolio",
     description:
       "Building practical software and AI solutions through machine learning, data, and modern web technologies.",
     url: "https://github.com/zakverse",
@@ -65,26 +75,28 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
+      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <head>
-        {/* Inline script to prevent theme flash */}
+        {/* Prevent theme flash before first paint; defaults to Light Mode (#F4F6FB) */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              try {
-                const theme = localStorage.getItem('theme');
-                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (_) {}
+              (function () {
+                try {
+                  var theme = localStorage.getItem('theme');
+                  if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (_) {}
+              })();
             `,
           }}
         />
       </head>
-      <body className="font-sans min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900">
+      <body className="font-sans min-h-screen flex flex-col text-slate-800 dark:text-slate-100 antialiased">
         {children}
       </body>
     </html>
